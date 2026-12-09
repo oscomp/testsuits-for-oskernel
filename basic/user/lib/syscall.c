@@ -195,7 +195,7 @@ int uname(void *buf)
 
 void *brk(void *addr)
 {
-    return syscall(SYS_brk, addr);
+    return (void *)(uintptr_t)syscall(SYS_brk, addr);
 }
 
 char *getcwd(char *buf, size_t size)
